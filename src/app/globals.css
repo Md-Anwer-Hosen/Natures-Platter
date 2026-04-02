@@ -5,22 +5,40 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a; /* গাঢ় টেক্সট */
+  --primary: #16a34a; /* আপনার সেই সবুজ কালার */
+  --border: #e2e8f0;
+}
+
+.dark {
+  --background: #020617; /* প্রিমিয়াম ডার্ক ব্ল্যাক */
+  --foreground: #f8fafc; /* অফ-হোয়াইট টেক্সট */
+  --primary: #22c55e; /* ডার্ক মোডে একটু উজ্জ্বল সবুজ */
+  --border: #1e293b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease;
 }
