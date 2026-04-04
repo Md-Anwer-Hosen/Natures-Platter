@@ -18,13 +18,10 @@ const ArrivalOffers = () => {
         </motion.h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-          {/* --- ডান দিকের ছোট কার্ড (India Gate) --- */}
-          {/* --- বাম দিকের বড় কার্ড (Daawat) - আগের মতোই থাকবে, শুধু transition টা স্মুথ করা হয়েছে --- */}
           <motion.div
             className="lg:col-span-2 relative overflow-hidden rounded-[32px] bg-[#164228] p-8 md:p-10 min-h-[300px] flex items-center shadow-xl shadow-green-900/5 transition-all duration-300"
             whileHover={{ y: -5, shadow: "0 20px 25px -5px rgb(0 0 0 / 0.05)" }}
           >
-            {/* কন্টেন্ট লেয়ার - বাম দিকে */}
             <div className="relative z-10 w-[60%] sm:w-[55%] space-y-5">
               <div className="relative w-[120px] md:w-[140px] h-[40px] md:h-[50px]">
                 <Image
@@ -49,7 +46,6 @@ const ArrivalOffers = () => {
               </div>
             </div>
 
-            {/* প্রোডাক্ট ইমেজ - ডান দিকে, অ্যাবসলিউট পজিশন */}
             <div className="absolute right-[-2%] bottom-[-5%] w-[45%] h-[110%] pointer-events-none">
               <Image
                 src="/dawat.png"
@@ -60,12 +56,10 @@ const ArrivalOffers = () => {
             </div>
           </motion.div>
 
-          {/* --- ডান দিকের ছোট কার্ড (India Gate) - নতুন, ফিক্সড ডিজাইন --- */}
           <motion.div
             className="lg:col-span-1 relative overflow-hidden rounded-[32px] bg-[#0F224D] p-8 md:p-10 min-h-[300px] flex items-center shadow-xl shadow-blue-900/5 transition-all duration-300"
             whileHover={{ y: -5, shadow: "0 20px 25px -5px rgb(0 0 0 / 0.05)" }}
           >
-            {/* কন্টেন্ট লেয়ার - বাম দিকে, Grid বা Flex দিয়ে ওপাশে ইমেজ বসানোর জায়গা রেখেছি */}
             <div className="relative z-10 w-[60%] space-y-5">
               <div className="relative w-[70px] md:w-[90px] h-[35px] md:h-[45px]">
                 <Image
@@ -77,7 +71,7 @@ const ArrivalOffers = () => {
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 text-white text-[10px] md:text-xs px-4 py-2 rounded-xl inline-block font-bold uppercase tracking-wider shadow-inner">
-                World's No.1 Rice
+                World No.1 Rice
               </div>
 
               <div className="space-y-0.5">
@@ -90,7 +84,6 @@ const ArrivalOffers = () => {
               </div>
             </div>
 
-            {/* প্রোডাক্ট ইমেজ - ডান দিকে, অ্যাবসলিউট পজিশন দিয়ে কার্ডের ভেতরে অ্যাডজাস্ট করা */}
             <div className="absolute right-[-2%] bottom-[-2%] w-[45%] h-[90%] md:h-[95%] pointer-events-none translate-x-1">
               <Image
                 src="/image 52.png"

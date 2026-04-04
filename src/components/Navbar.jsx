@@ -4,8 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ShoppingCart, User, Menu, X, Leaf } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Search,
+  ShoppingCart,
+  User,
+  Menu,
+  X,
+  Leaf,
+  LogOut,
+} from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { useSession, signOut } from "next-auth/react";
+import { signIn } from "next-auth/react";
 
 const navLinks = [
   { title: "Product", href: "/products" },
@@ -14,6 +24,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const { data: session } = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -47,6 +58,7 @@ const Navbar = () => {
           </div>
         </Link>
 
+        {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link key={link.title} href={link.href} className="relative group">
@@ -70,51 +82,84 @@ const Navbar = () => {
               size="icon"
               className="text-foreground/70 hover:text-primary hover:bg-primary/10"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-5" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
               className="text-foreground/70 hover:text-primary hover:bg-primary/10 relative"
-            ></Button>
+            >
+              <ShoppingCart className="w-5" />
+            </Button>
           </div>
 
           <div className="hidden sm:flex items-center gap-3">
-            <Button
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary/10 hover:text-primary"
-            >
-              <span>Login</span>
-            </Button>
-            <Button className="bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20">
-              Register
-            </Button>
+            {session ? (
+              // ইউজার লগইন থাকলে প্রোফাইল এবং লগআউট বাটন দেখাবে
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 group cursor-pointer">
+                  <img
+                    src={session.user?.image}
+                    alt="User"
+                    className="w-9 h-9 rounded-full border-2 border-primary/20 group-hover:border-primary transition-all"
+                  />
+                  <span className="hidden lg:inline text-sm font-medium text-foreground/80">
+                    {session.user?.name?.split(" ")[0]}
+                  </span>
+                </div>
+                <Button
+                  onClick={() => signOut()}
+                  variant="ghost"
+                  size="icon"
+                  className="text-red-500 hover:bg-red-50 hover:text-red-600"
+                >
+                  <LogOut className="w-5 h-5" />
+                </Button>
+              </div>
+            ) : (
+              <>
+                <Link
+                  href={"/login"}
+                  className={
+                    buttonVariants({ variant: "outline", size: "sm" }) +
+                    " border-primary text-primary hover:bg-primary/10"
+                  }
+                >
+                  Login
+                </Link>
+
+                <Link
+                  href="/register"
+                  className={
+                    buttonVariants({ variant: "default", size: "sm" }) +
+                    " bg-primary text-white shadow-lg shadow-primary/20"
+                  }
+                >
+                  Register
+                </Link>
+              </>
+            )}
           </div>
 
-          {/* মোবাইল মেনু বাটন */}
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-foreground hover:bg-primary/10"
+            className="md:hidden text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            {isMobileMenuOpen ? <X /> : <Menu />}
           </Button>
         </div>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            className="md:hidden absolute top-full left-0 w-full h-screen bg-background border-t border-border z-40"
+            className="md:hidden absolute top-full left-0 w-full h-screen bg-background border-t z-40"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
           >
             <div className="container mx-auto px-4 py-8 flex flex-col gap-6">
               {navLinks.map((link) => (
@@ -123,27 +168,44 @@ const Navbar = () => {
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <span className="text-foreground/80 text-lg font-medium hover:text-primary transition-colors block">
+                  <span className="text-foreground/80 text-lg font-medium block">
                     {link.title}
                   </span>
                 </Link>
               ))}
 
-              <div className="border-t border-border pt-6 flex flex-col gap-4">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="justify-start gap-2 text-foreground/70 px-0"
-                ></Button>
-                <Button
-                  variant="outline"
-                  className="w-full border-primary text-primary"
-                >
-                  Login
-                </Button>
-                <Button className="w-full bg-primary text-white">
-                  Register
-                </Button>
+              <div className="border-t pt-6 flex flex-col gap-4">
+                {session ? (
+                  <Button
+                    onClick={() => signOut()}
+                    className="w-full bg-red-500 text-white"
+                  >
+                    Logout
+                  </Button>
+                ) : (
+                  <>
+                    <Link
+                      href={"/login"}
+                      className={
+                        buttonVariants({ variant: "outline" }) +
+                        " w-full border-primary text-primary"
+                      }
+                    >
+                      {" "}
+                      Login
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      className={
+                        buttonVariants({ variant: "default" }) +
+                        " w-full bg-primary"
+                      }
+                    >
+                      Register
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>
@@ -153,7 +215,6 @@ const Navbar = () => {
   );
 };
 
-// একটি ছোট হেল্পার ফাংশন যদি আপনার lib/utils এ না থাকে
 function cn(...classes) {
   return classes.filter(Boolean).join(" ");
 }
