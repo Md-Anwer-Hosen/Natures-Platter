@@ -15,10 +15,9 @@ import {
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useSession, signOut } from "next-auth/react";
-import { signIn } from "next-auth/react";
 
 const navLinks = [
-  { title: "Product", href: "/products" },
+  { title: "Product", href: "/product" },
   { title: "Services", href: "/services" },
   { title: "Contact us", href: "/contact" },
 ];
@@ -95,7 +94,6 @@ const Navbar = () => {
 
           <div className="hidden sm:flex items-center gap-3">
             {session ? (
-              // ইউজার লগইন থাকলে প্রোফাইল এবং লগআউট বাটন দেখাবে
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2 group cursor-pointer">
                   <img
